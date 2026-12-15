@@ -10,6 +10,18 @@ inputs:
   discordWebhookUrl:
     description: "discord webhook url for messaging"
     required: true
+  timezone:
+    description: "IANA timezone used for working hours (e.g. Asia/Seoul)"
+    required: false
+    default: "Asia/Seoul"
+  workStartHour:
+    description: "Start of working hours (0-23, inclusive). Requests in working hours are sent immediately."
+    required: false
+    default: "8"
+  workEndHour:
+    description: "End of working hours (0-24, exclusive). Requests outside working hours are sent by the scheduled digest."
+    required: false
+    default: "17"
 runs:
-  using: 'node16'
-  main: 'index.js'
+  using: 'node20'
+  main: 'dist/index.js'
